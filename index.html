@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b63ce">
+  <meta name="description" content="BotFactory - L'usine intelligente de vos bots Telegram.">
+  <title>BotFactory | Dashboard</title>
+  <style>
+    :root {
+      --blue: #1769d2;
+      --blue-dark: #0b4eaa;
+      --bg: #f3f7fc;
+      --card: #ffffff;
+      --text: #17263b;
+      --muted: #718096;
+      --border: #e3eaf3;
+    }
+
+    body.dark {
+      --bg: #101827;
+      --card: #1b293b;
+      --text: #edf4ff;
+      --muted: #a5b4c8;
+      --border: #304158;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button { font: inherit; cursor: pointer; }
+
+    header {
+      height: 68px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -1px;
+    }
+
+    .header-actions { display: flex; gap: 10px; }
+
+    .icon-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 28px 20px 110px;
+    }
+
+    .welcome {
+      background: linear-gradient(120deg, #1769d2, #398de9);
+      color: white;
+      padding: 28px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 { margin: 0 0 10px; font-size: 27px; }
+    .welcome p { margin: 0; line-height: 1.6; opacity: .95; }
+
+    .section-title {
+      font-size: 19px;
+      margin: 25px 0 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 19px;
+      border-radius: 15px;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 27px;
+      font-weight: bold;
+      margin: 12px 0 5px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .action-card {
+      text-align: left;
+      color: var(--text);
+      transition: .2s;
+    }
+
+    .action-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .action-icon { font-size: 25px; margin-bottom: 12px; }
+    .action-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .action-card p { margin: 0; line-height: 1.5; }
+
+    .primary {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 13px 19px;
+      border-radius: 11px;
+      font-weight: bold;
+    }
+
+    .primary:hover { background: var(--blue-dark); }
+
+    .project-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 10px;
+      color: var(--muted);
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px;
+    }
+
+    nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 5px;
+    }
+
+    nav button span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    nav button.active { color: var(--blue); font-weight: bold; }
+
+    .notice {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 20px 14px 100px; }
+      .stats { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr; }
+      .welcome { padding: 22px; }
+      .welcome h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">BotFactory.</div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeButton" aria-label="Changer le thème">☾</button>
+      <button class="icon-btn" aria-label="Profil">👤</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h1>Bienvenue dans BotFactory</h1>
+      <p>L'usine intelligente de vos bots Telegram.<br>
+      Crée, programme et gère tes projets depuis un seul espace.</p>
+      <br>
+      <button class="primary" onclick="createProject()">
+        + Créer un projet
+      </button>
+    </section>
+
+    <h2 class="section-title">Vue d'ensemble</h2>
+
+    <section class="stats">
+      <div class="card">
+        <div>🤖</div>
+        <span class="stat-number" id="botCount">0</span>
+        <span class="muted">Mes bots</span>
+      </div>
+
+      <div class="card">
+        <div>💻</div>
+        <span class="stat-number" id="projectCount">0</span>
+        <span class="muted">Mes projets</span>
+      </div>
+
+      <div class="card">
+        <div>⚡</div>
+        <span class="stat-number">Prêt</span>
+        <span class="muted">Espace de travail</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Créer quelque chose</h2>
+
+    <section class="actions">
+      <button class="card action-card" onclick="createProject('bot')">
+        <div class="action-icon">🤖</div>
+        <h3>Bot Telegram</h3>
+        <p class="muted">Créer et configurer un nouveau bot.</p>
+      </button>
+
+      <button class="card action-card" onclick="createProject('code')">
+        <div class="action-icon">💻</div>
+        <h3>Projet de code</h3>
+        <p class="muted">Démarrer un projet de programmation.</p>
+      </button>
+
+      <button class="card action-card" onclick="createProject('ai')">
+        <div class="action-icon">🧠</div>
+        <h3>Projet IA</h3>
+        <p class="muted">Préparer un projet d'intelligence artificielle.</p>
+      </button>
+
+      <button class="card action-card" onclick="createProject('automation')">
+        <div class="action-icon">⚙️</div>
+        <h3>Automatisation</h3>
+        <p class="muted">Créer des tâches automatisées.</p>
+      </button>
+    </section>
+
+    <h2 class="section-title">Mes projets récents</h2>
+
+    <section class="project-list">
+      <div id="projects" class="empty">
+        <div style="font-size:35px">📂</div>
+        <p>Aucun projet pour le moment.</p>
+        <p>Crée ton premier projet pour commencer.</p>
+      </div>
+    </section>
+
+    <p class="notice">
+      BotFactory — Version initiale de développement.
+    </p>
+  </main>
+
+  <nav>
+    <button class="active" onclick="showSection('Accueil')">
+      <span>⌂</span>Accueil
+    </button>
+    <button onclick="showSection('Mes bots')">
+      <span>🤖</span>Mes bots
+    </button>
+    <button onclick="createProject()">
+      <span>＋</span>Créer
+    </button>
+    <button onclick="showSection('BotFactory AI')">
+      <span>✦</span>AI
+    </button>
+    <button onclick="showSection('Profil')">
+      <span>👤</span>Profil
+    </button>
+  </nav>
+
+  <script>
+    const themeButton = document.getElementById("themeButton");
+    let projects = [];
+
+    themeButton.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeButton.textContent =
+        document.body.classList.contains("dark") ? "☀" : "☾";
+    });
+
+    function createProject(type = "project") {
+      const labels = {
+        bot: "Bot Telegram",
+        code: "Projet de code",
+        ai: "Projet IA",
+        automation: "Automatisation",
+        project: "Projet"
+      };
+
+      const name = prompt("Quel nom souhaites-tu donner à ton projet ?");
+      if (!name || !name.trim()) return;
+
+      projects.unshift({
+        name: name.trim(),
+        type: labels[type] || labels.project
+      });
+
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projects");
+
+      document.getElementById("projectCount").textContent = projects.length;
+      document.getElementById("botCount").textContent =
+        projects.filter(p => p.type === "Bot Telegram").length;
+
+      if (projects.length === 0) {
+        container.className = "empty";
+        container.innerHTML =
+          "<div style='font-size:35px'>📂</div><p>Aucun projet pour le moment.</p>";
+        return;
+      }
+
+      container.className = "";
+      container.innerHTML = "";
+
+      projects.forEach(project => {
+        const item = document.createElement("div");
+        item.style.padding = "13px 0";
+        item.style.borderBottom = "1px solid var(--border)";
+
+        const title = document.createElement("strong");
+        title.textContent = project.name;
+
+        const description = document.createElement("p");
+        description.className = "muted";
+        description.textContent = project.type;
+
+        item.append(title, description);
+        container.appendChild(item);
+      });
+    }
+
+    function showSection(section) {
+      alert(section + " : cette fonctionnalité sera développée dans une prochaine étape.");
+    }
+  </script>
+</body>
+</html>
